@@ -1,0 +1,23 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/accounts/:accountNumber/statement/latest"
+  method: GET
+  pathVariables:
+    accountNumber: ACC_867-5309
+  body:
+    type: json
+    content: ""
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  body:
+    type: json
+    content: |-
+      {
+          "error": {
+              "code": "UNAUTHORIZED",
+              "message": "Authentication is required to access this resource.",
+              "details": "Bearer token is missing or has expired. Please re-authenticate and try again."
+          }
+      }
+order: 3000

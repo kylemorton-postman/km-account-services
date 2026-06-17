@@ -1,0 +1,14 @@
+workspace:
+  id: 35032893-adc8-4e03-8583-af50cb2ed8e3
+cloudResources:
+  collections:
+    ../postman/collections/z. New Requests: 54544576-77d83d50-675e-4113-be95-bf382151be5c
+    ../postman/collections/account-services: 54544576-f708aed2-98ba-43cb-b248-3a716e07ff65
+  environments:
+    ../postman/environments/mock (TEST).environment.yaml: 54544576-4b470436-e4ef-4a93-ace2-007d2e4c365d
+    ../postman/environments/localhost.environment.yaml: 54544576-9cd17e99-72a8-4b42-8ca8-4aa3041c2eef
+  specs:
+    ../index.yaml: 9913b47b-dafb-46b8-83a3-c8471d71b1d7
+localResources:
+  specs:
+    - ../index.yaml

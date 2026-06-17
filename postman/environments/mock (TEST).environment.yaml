@@ -1,0 +1,4 @@
+name: mock (TEST)
+values:
+  - key: baseUrl
+    value: 'https://3994b465-79fe-4d36-a98f-d3d0253ba3d8.mock.pstmn.io'

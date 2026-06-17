@@ -1,0 +1,23 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/accounts/:accountNumber/statement/latest"
+  method: GET
+  pathVariables:
+    accountNumber: ACC_867-5309
+  body:
+    type: json
+    content: ""
+response:
+  statusCode: 404
+  statusText: Not Found
+  body:
+    type: json
+    content: |-
+      {
+          "error": {
+              "code": "ACCOUNT_NOT_FOUND",
+              "message": "No account was found matching the provided account number.",
+              "details": "Account number does not exist or has been closed."
+          }
+      }
+order: 4000

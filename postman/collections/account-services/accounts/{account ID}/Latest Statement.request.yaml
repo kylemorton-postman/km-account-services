@@ -1,0 +1,34 @@
+$kind: http-request
+name: Latest Statement
+description: Latest
+url: "{{baseUrl}}/accounts/{{accountNumber}}/statement/latest"
+method: GET
+headers:
+  x-mock-response-code: "200"
+scripts:
+  - type: afterResponse
+    code: |-
+      const res = pm.response.json();
+
+      pm.test("Status 200 - Got a statement", () => {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Statement has a balance", () => {
+          pm.expect(res.balance.opening).to.be.a("number");
+          pm.expect(res.balance.closing).to.be.a("number");
+      });
+
+      pm.test("Statement has transactions", () => {
+          pm.expect(res.transactions.length).to.be.above(0);
+      });
+
+      pm.test("Statement is returned with expected fields (just schema validation, not 'Contract Testing')", () => {
+          pm.expect(res.balance).to.be.an("object");
+          pm.expect(res.balance.opening).to.be.a("number");
+          pm.expect(res.balance.closing).to.be.a("number");
+          pm.expect(res.transactions).to.be.an("array");
+      });
+    language: text/javascript
+examples: ./.resources/Latest Statement.resources/examples
+order: 1000
