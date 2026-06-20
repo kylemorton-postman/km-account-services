@@ -1,27 +1,4 @@
 $kind: collection
-name: account-services
-description: |-
-  # account-services
-
-  This collection provides a REST API interface for managing financial accounts. It enables consumers to retrieve account information, access statements, update account details, and remove accounts — all scoped to a specific account identified by its **account number**.
-
-  ## Resource Hierarchy
-
-  Requests are organized under the `accounts` resource, with operations targeting individual accounts via their account number:
-
-  ```
-  /accounts/:accountNumber/
-  ```
-
-  ## Available Operations
-
-  - **GET** `/accounts/:accountNumber/overview` — Retrieve a summary overview of a specific account
-  - **GET** `/accounts/:accountNumber/statement/latest` — Fetch the most recent statement for an account
-  - **PATCH** `/accounts/:accountNumber/update` — Update details for an existing account
-  - **DELETE** `/accounts/:accountNumber/delete` — Permanently delete an account
-
-  ## Getting Started
-
-  Set the `baseUrl` environment variable to point to your target server (e.g., a local instance or mock server) before sending requests. All endpoints require a valid `:accountNumber` path parameter to identify the target account.
 variables:
   accountNumber: ACC_867-5309
+  baseUrl: "{{baseUrl}}"

@@ -2,6 +2,9 @@ $kind: http-example
 request:
   url: "{{baseUrl}}/accounts/:accountNumber/statement/latest"
   method: GET
+  headers:
+    x-mock-response-code: <integer>
+    Accept: application/json
   pathVariables:
     accountNumber: ACC_867-5309
   body:
@@ -10,14 +13,36 @@ request:
 response:
   statusCode: 400
   statusText: Bad Request
+  headers:
+    Content-Type: application/json
   body:
     type: json
     content: |-
       {
+        "error": {
+          "code": "INVALID_ACCOUNT_NUMBER",
+          "message": "The account number provided is not in a valid format.",
+          "details": "Account number must be a 10-digit numeric string. Received: 'ABC123'."
+        }
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
           "error": {
-              "code": "INVALID_ACCOUNT_NUMBER",
-              "message": "The account number provided is not in a valid format.",
-              "details": "Account number must be a 10-digit numeric string. Received: 'ABC123'."
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "string"
+              }
+            }
           }
+        }
       }
 order: 2000

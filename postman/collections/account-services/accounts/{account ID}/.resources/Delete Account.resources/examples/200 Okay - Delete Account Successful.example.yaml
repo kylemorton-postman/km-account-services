@@ -2,14 +2,18 @@ $kind: http-example
 request:
   url: "{{baseUrl}}/accounts/:accountNumber/delete"
   method: DELETE
+  headers:
+    Content-Type: application/json
+    Accept: application/json
   pathVariables:
     accountNumber: ACC_867-5309
   body:
     type: json
     content: |-
       {
-        "holder": "{{customerId}}",
-        "type": "Money Market Account"
+        "name": "<string>",
+        "currency": "<string>",
+        "status": "<string>"
       }
 response:
   statusCode: 200
@@ -20,13 +24,42 @@ response:
     type: json
     content: |-
       {
+        "account": {
+          "id": "ACC-00123",
+          "name": "New Business Account Name",
+          "currency": "USD",
+          "status": "active",
+          "updated_at": "Tue Jul 01 2025 10:36:30 GMT+0000 (Coordinated Universal Time)"
+        },
+        "message": "Account deleted successfully"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
           "account": {
-              "id": "ACC-00123",
-              "name": "New Business Account Name",
-              "currency": "USD",
-              "status": "active",
-              "updated_at": "Tue Jul 01 2025 10:36:30 GMT+0000 (Coordinated Universal Time)"
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "currency": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "updated_at": {
+                "type": "string"
+              }
+            }
           },
-          "message": "Account deleted successfully"
+          "message": {
+            "type": "string"
+          }
+        }
       }
 order: 1000

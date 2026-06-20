@@ -1,10 +1,41 @@
 $kind: http-request
-name: Latest Statement
 description: Latest
-url: "{{baseUrl}}/accounts/{{accountNumber}}/statement/latest"
+url: "{{baseUrl}}/accounts/:accountNumber/statement/latest"
 method: GET
 headers:
-  x-mock-response-code: "200"
+  - key: x-mock-response-code
+    value: "200"
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "default": "<integer>"
+          }
+        }
+      }
+  - key: Accept
+    value: application/json
+pathVariables:
+  - key: accountNumber
+    value: "{{accountNumber}}"
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "default": "<string>"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: text
+  content: ""
 scripts:
   - type: afterResponse
     code: |-

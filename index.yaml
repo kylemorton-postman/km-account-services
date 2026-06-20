@@ -5,6 +5,14 @@ info:
   description: ''
 servers:
   - url: '{{baseUrl}}'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+#security:
+#  - bearerAuth: []
 paths:
   /accounts/{accountNumber}/statement/latest:
     get:

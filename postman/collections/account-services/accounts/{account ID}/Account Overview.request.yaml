@@ -1,13 +1,48 @@
 $kind: http-request
-name: Account Overview
 description: Overview
-url: "{{baseUrl}}/accounts/{{accountNumber}}/overview"
+url: "{{baseUrl}}/accounts/:accountNumber/overview"
 method: GET
 headers:
-  x-mock-response-code: "200"
+  - key: x-mock-response-code
+    value: "200"
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "default": "<integer>"
+          }
+        }
+      }
+  - key: Content-Type
+    value: application/json
+  - key: Accept
+    value: application/json
+pathVariables:
+  - key: accountNumber
+    value: "{{accountNumber}}"
+    description: "(Required) "
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "default": "<string>"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
 body:
   type: json
-  content: ""
+  content: "{}"
+  $type: |-
+    {
+      "type": "object"
+    }
 scripts:
   - type: afterResponse
     code: |-
